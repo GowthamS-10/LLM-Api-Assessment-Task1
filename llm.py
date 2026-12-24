@@ -10,7 +10,7 @@ import tiktoken
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parent
-load_dotenv(os.getenv("LLM_ENV", ROOT / ".env"))
+load_dotenv(os.getenv("LLM_ENV", ROOT / ".env"), override=True)
 DB = ROOT / "usage.sqlite3"
 GPT = "gpt-4.1-mini"
 CLAUDE = "claude-haiku-4-5-20251001"
@@ -131,3 +131,4 @@ if __name__ == "__main__":
         ask_claude(prompt, "Answer concisely.")
     else:
         print("Claude skipped: ANTHROPIC_API_KEY missing")
+
