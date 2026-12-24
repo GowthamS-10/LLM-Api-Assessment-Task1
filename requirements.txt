@@ -1,0 +1,7 @@
+openai>=2,<3
+anthropic>=0.75,<1
+fastapi
+uvicorn
+python-dotenv
+tiktoken
+httpx
