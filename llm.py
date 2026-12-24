@@ -123,12 +123,18 @@ def ask_claude(prompt, system):
 if __name__ == "__main__":
     prompt = "Explain server-sent events in two sentences."
     normal, live = {}, {}
-    display(prompt, timing=normal)
-    display(prompt, stream=True, timing=live)
-    print(f"Non-streaming: first output after {normal['first']:.3f} s | "
-          f"Streaming: first token after {live['first']:.3f} s")
+    try:
+        display(prompt, timing=normal)
+        display(prompt, stream=True, timing=live)
+        if "first" in live:
+            print(f"Non-streaming: first output after {normal['first']:.3f} s | "
+                  f"Streaming: first token after {live['first']:.3f} s")
+    except Exception as exc:
+        print("OpenAI failed", type(exc).__name__, getattr(exc, "code", ""))
     if os.getenv("ANTHROPIC_API_KEY"):
-        ask_claude(prompt, "Answer concisely.")
+        try:
+            ask_claude(prompt, "Answer concisely.")
+        except Exception as exc:
+            print("Claude failed", type(exc).__name__)
     else:
         print("Claude skipped: ANTHROPIC_API_KEY missing")
-
