@@ -19,7 +19,6 @@ def event(name, value):
 @app.post("/chat/stream")
 def stream(body: Request):
     tokens = generate(body.prompt, stream=True)
-    # Check for refusals before sending HTTP headers.
     try:
         first = next(tokens)
     except TooLong as exc:

@@ -1,4 +1,3 @@
-"""Offline demo using real SDK parsers with synthetic HTTP responses."""
 import json
 import tempfile
 import time
